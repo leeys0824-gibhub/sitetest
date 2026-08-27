@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>공무원 인사교류 활성화 및 채용제도 개선 안내</title>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #1e3a8a;
+      --accent: #0ea5e9;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --success: #059669;
+      --quote-bg: #eff6ff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: white;
+      padding: 2.5rem 1.5rem 2rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(26, 86, 219, 0.25);
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    header h1 {
+      font-size: clamp(1.4rem, 4vw, 1.9rem);
+      font-weight: 700;
+      line-height: 1.4;
+      max-width: 720px;
+      margin: 0 auto 0.75rem;
+    }
+
+    header .meta {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    /* Main container */
+    main {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    /* Intro summary */
+    .intro {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+    }
+
+    .intro p {
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+
+    .intro strong {
+      color: var(--text);
+    }
+
+    /* Section cards */
+    .section {
+      background: var(--card);
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1.1rem 1.4rem;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s;
+    }
+
+    .section-header:hover {
+      background: #e2e8f0;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      background: var(--primary);
+      color: white;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      flex: 1;
+    }
+
+    .section-header .toggle {
+      font-size: 1.2rem;
+      color: var(--text-light);
+      transition: transform 0.25s;
+    }
+
+    .section.open .toggle {
+      transform: rotate(180deg);
+    }
+
+    .section-body {
+      padding: 0 1.4rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+
+    .section.open .section-body {
+      max-height: 1200px;
+      padding: 1.25rem 1.4rem 1.5rem;
+    }
+
+    .section-body ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .section-body li {
+      position: relative;
+      padding: 0.85rem 0 0.85rem 1.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-body li:last-child {
+      border-bottom: none;
+    }
+
+    .section-body li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 1.15rem;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .section-body li strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 0.25rem;
+      font-size: 1rem;
+    }
+
+    .section-body li span {
+      color: var(--text-light);
+      font-size: 0.92rem;
+    }
+
+    /* Quote */
+    .quote-box {
+      background: var(--quote-bg);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      padding: 1.4rem 1.5rem;
+      margin: 1.75rem 0;
+    }
+
+    .quote-box blockquote {
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+      line-height: 1.65;
+    }
+
+    .quote-box cite {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      font-style: normal;
+      text-align: right;
+    }
+
+    /* Footer info */
+    .footer-info {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.4rem 1.5rem;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+
+    .footer-info p {
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-info a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .footer-info a:hover {
+      text-decoration: underline;
+    }
+
+    /* Expand all button */
+    .controls {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 1rem;
+    }
+
+    .btn-toggle-all {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 0.45rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .btn-toggle-all:hover {
+      background: #f1f5f9;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      header {
+        padding: 2rem 1rem 1.5rem;
+      }
+      main {
+        padding: 1.25rem 1rem 2.5rem;
+      }
+      .section-header {
+        padding: 1rem 1.1rem;
+      }
+      .section.open .section-body {
+        padding: 1rem 1.1rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">행정안전부 보도자료 · 2026.05.11</div>
+    <h1>공무원 인사교류 활성화 및 채용제도 개선 입법예고</h1>
+    <p class="meta">중앙·지방·민간 간 벽을 허무는 프로젝트 기반 인사교류 인센티브 도입</p>
+  </header>
+
+  <main>
+    <div class="intro">
+      <p>
+        행정안전부가 <strong>핵심 인사교류 직위</strong>와 <strong>민간기업 전담공무원</strong>에게 
+        승진·평가 혜택을 주고, 채용시험 부담을 줄이는 내용의 「지방공무원 임용령」·「지방공무원 평정규칙」 개정안을 
+        입법예고했습니다. 시민 여러분이 쉽게 이해할 수 있도록 주요 내용을 정리했습니다.
+      </p>
+    </div>
+
+    <div class="controls">
+      <button class="btn-toggle-all" id="toggleAll" type="button">모두 펼치기</button>
+    </div>
+
+    <!-- ① 인사 인센티브 -->
+    <section class="section open" id="section1">
+      <div class="section-header" data-target="section1">
+        <span class="section-num">①</span>
+        <h2>인사 인센티브</h2>
+        <span class="toggle">▼</span>
+      </div>
+      <div class="section-body">
+        <ul>
+          <li>
+            <strong>승진 소요 연수 최대 1년 단축</strong>
+            <span>핵심 인사교류 직위 또는 민간기업 전담공무원으로 근무하면, 교류 기간의 절반을 최대 1년까지 승진에 필요한 연수에서 빼 줍니다.</span>
+          </li>
+          <li>
+            <strong>1년 이상 우수 근무자 특별승진</strong>
+            <span>해당 직위에서 1년 이상 근무하며 좋은 성과를 낸 공무원에게 특별승진 기회를 줍니다.</span>
+          </li>
+          <li>
+            <strong>대우공무원 혜택 확대</strong>
+            <span>민간기업 전담공무원에게도 교류 기간을 경력으로 100% 인정해 대우공무원 산정 시 혜택을 받을 수 있게 합니다.</span>
+          </li>
+          <li>
+            <strong>근무성적·성과급 최소 등급 보장</strong>
+            <span>인사교류자는 근무성적평정에서 최소 ‘우’ 등급, 성과급에서 최소 ‘A’ 등급을 받도록 보장합니다. 최우수 성과자에게는 특별성과가산금도 지급할 수 있습니다.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ② 채용제도 개선 -->
+    <section class="section open" id="section2">
+      <div class="section-header" data-target="section2">
+        <span class="section-num">②</span>
+        <h2>채용제도 개선</h2>
+        <span class="toggle">▼</span>
+      </div>
+      <div class="section-body">
+        <ul>
+          <li>
+            <strong>8급 공채 한국사 과목 대체 (2027년~)</strong>
+            <span>8급 공개채용 한국사 시험을 ‘한국사능력검정시험 3급 이상’으로 대체해 수험생 부담을 줄이고, 9급과 호환성을 높입니다.</span>
+          </li>
+          <li>
+            <strong>경력경쟁 채용 경력 단축·직급 확대</strong>
+            <span>특정 분야 경채시험의 필요 경력을 1년 범위에서 줄일 수 있게 하고, 우수 인재 추천채용 대상 직급을 7급까지 확대합니다.</span>
+          </li>
+          <li>
+            <strong>취약 청년 공직 진출 지원</strong>
+            <span>9급 공채 저소득층 구분모집에 ‘자립준비청년’과 ‘보호기간 연장청년’을 새로 포함합니다. 또한 기초생활수급자·한부모가족 지원 대상자의 자격 유지 기간을 2년에서 1년으로 완화합니다.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 장관 인용구 -->
+    <div class="quote-box">
+      <blockquote>
+        “이번 조치는 프로젝트 기반 인사교류를 통해 대규모 국책사업 등에 참여하는 공무원에게 파격적인 인센티브를 부여해 보다 성공적인 사업 추진을 돕기 위한 것입니다. 앞으로도 공직사회의 개방성을 확대하고 활력을 제고할 수 있도록 지방인사제도를 적극적으로 개선해 나가겠습니다.”
+      </blockquote>
+      <cite>— 윤호중 행정안전부 장관</cite>
+    </div>
+
+    <div class="footer-info">
+      <p><strong>입법예고 기간</strong> : 2026년 5월 11일(월) ~ 6월 10일(화)</p>
+      <p>의견 제출 : 행정안전부 누리집 또는 대한민국 전자관보</p>
+      <p>시행 예정 : 2026년 하반기 중 공포·시행</p>
+      <p style="margin-top:0.75rem;">담당 : 지방인사제도과 김정민 (☎ 044-205-3347)</p>
+    </div>
+  </main>
+
+  <script>
+    // 섹션 접기/펼치기
+    document.querySelectorAll('.section-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const section = document.getElementById(header.dataset.target);
+        section.classList.toggle('open');
+        updateToggleAllBtn();
+      });
+    });
+
+    // 모두 펼치기 / 접기
+    const toggleAllBtn = document.getElementById('toggleAll');
+    let allOpen = true;
+
+    function updateToggleAllBtn() {
+      const sections = document.querySelectorAll('.section');
+      allOpen = [...sections].every(s => s.classList.contains('open'));
+      toggleAllBtn.textContent = allOpen ? '모두 접기' : '모두 펼치기';
+    }
+
+    toggleAllBtn.addEventListener('click', () => {
+      const sections = document.querySelectorAll('.section');
+      if (allOpen) {
+        sections.forEach(s => s.classList.remove('open'));
+      } else {
+        sections.forEach(s => s.classList.add('open'));
+      }
+      allOpen = !allOpen;
+      toggleAllBtn.textContent = allOpen ? '모두 접기' : '모두 펼치기';
+    });
+  </script>
+</body>
+</html>
